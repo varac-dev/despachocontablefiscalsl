@@ -1,7 +1,6 @@
 // Atribución de fuente para WhatsApp: el visitante que llega de un anuncio
 // trae ?gclid= (Google) o utm_source; lo guardamos y los botones de WhatsApp
-// añaden una línea natural al mensaje precargado ("Los encontré en Google").
-// El bot del despacho parsea esa línea y etiqueta first_source del contacto.
+// añaden una marca invisible con la fuente (ver invisible()).
 const KEY = 'dsp_traffic_source'
 const GCLID_KEY = 'dsp_gclid'
 
@@ -20,15 +19,20 @@ export function captureTrafficSource() {
   }
 }
 
+// Marca INVISIBLE (18-dic-2026, Cris TG 13301): la fuente va codificada en
+// caracteres de ancho cero (U+200B = 0, U+200C = 1, entre U+2063). El cliente no
+// ve nada; la app HTM la decodifica ("h1:google"). Probado: WhatsApp la entrega intacta.
+function invisible(s) {
+  let z = ''
+  for (const ch of s) z += ch.charCodeAt(0).toString(2).padStart(8, '0').replace(/0/g, '\u200b').replace(/1/g, '\u200c')
+  return '\u2063' + z + '\u2063'
+}
+
 export function waSourceSuffix() {
   try {
     const src = sessionStorage.getItem(KEY)
     if (!src) return ''
-    // El "Ref" es el gclid: el bot lo guarda y con él Google puede recibir la
-    // venta real como conversión offline (misma mecánica que TP).
-    const gid = sessionStorage.getItem(GCLID_KEY)
-    const linea = src === 'google' ? '\n\n_Los encontré en Google_' : `\n\n_Los encontré en ${src}_`
-    return gid ? `${linea}\nRef: ${gid}` : linea
+    return invisible('h1:' + src.toLowerCase())
   } catch { /* ídem */ }
   return ''
 }

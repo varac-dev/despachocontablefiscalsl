@@ -733,8 +733,9 @@
 
     // Atribución: la visita de un anuncio trae ?gclid= — se guarda en
     // sessionStorage (sobrevive la navegación interna) y el clic a WhatsApp
-    // añade al mensaje precargado la línea "Los encontré en Google" + el
-    // folio (gclid) que el bot del despacho guarda en el contacto.
+    // añade al mensaje precargado una MARCA INVISIBLE (caracteres de ancho cero)
+    // con la fuente: el cliente no ve nada y la app HTM la lee (18-dic-2026,
+    // Cris TG 13301; probado: WhatsApp la entrega intacta).
     (function(){
       try{
         var p=new URLSearchParams(location.search);
@@ -755,8 +756,8 @@
         var canal=isCall?'llamada':'whatsapp';
         if(isWa){try{
           var src=sessionStorage.getItem('dsp_src'), gid=sessionStorage.getItem('dsp_gclid');
-          if(src&&href.indexOf('text=')>-1&&href.indexOf('Los%20encontr')===-1&&href.indexOf('Ref:')===-1){
-            var extra='\n\n_Los encontré en '+src+'_'+(gid?'\nRef: '+gid:'');
+          if(src&&href.indexOf('text=')>-1&&href.indexOf('Los%20encontr')===-1&&href.indexOf('Ref:')===-1&&href.indexOf('%E2%81%A3')===-1){
+            var extra=(function(s){var z='',i,b;for(i=0;i<s.length;i++){b=s.charCodeAt(i).toString(2);while(b.length<8)b='0'+b;z+=b.replace(/0/g,'\u200b').replace(/1/g,'\u200c');}return '\u2063'+z+'\u2063';})('h1:'+src.toLowerCase());
             a.setAttribute('href', href+encodeURIComponent(extra));
           }
         }catch(e){}}
