@@ -45,7 +45,8 @@ const RESPALDO = [
 ];
 const RESPALDO_INFO = { rating: 5, totalReviews: 208 };
 
-// Reseñas que el despacho pidió no mostrar en su sitio.
+// Sólo se muestran reseñas de 4 y 5 estrellas (Cris, 22-dic-2026), y nunca
+// las de estas personas, a petición del despacho.
 const OCULTAS = ['Samuel Pérez', 'Israel Pérez'];
 
 const GoogleReviews = () => {
@@ -103,7 +104,7 @@ const GoogleReviews = () => {
         const data = await response.json();
 
         if (data.success) {
-          const visibles = data.reviews.filter(r => r.text && !OCULTAS.includes(r.author_name));
+          const visibles = data.reviews.filter(r => (r.rating || 0) >= 4 && r.text && !OCULTAS.includes(r.author_name));
           if (!visibles.length) throw new Error('Sin reseñas para mostrar');
           setPlaceInfo(data.placeInfo);
           setReviews(visibles);
