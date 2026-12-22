@@ -113,7 +113,7 @@ const Footer = () => {
 
         {/* Footer Bottom */}
         <div className="footer-bottom">
-          <p>&copy; 2025 Despacho Contable Fiscal SL. Todos los derechos reservados.</p>
+          <p>&copy; 2026 Despacho Contable Fiscal SL. Todos los derechos reservados.</p>
           <div className="footer-legal">
             <a href="#aviso-legal">Aviso Legal</a>
             <a href="/aviso-de-privacidad">Política de Privacidad</a>
