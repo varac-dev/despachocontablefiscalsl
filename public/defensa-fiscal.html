@@ -63,7 +63,7 @@
       "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
       "opens": "09:00", "closes": "17:00"
     },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "139" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "208" },
     "sameAs": [
       "https://www.instagram.com/despachocontablefiscalSL",
       "https://www.facebook.com/DespachoContableFiscalSL",
@@ -545,7 +545,7 @@
       <div class="rev-summary">
         <span class="glogo"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g2">l</span><span class="r">e</span></span>
         <div>
-          <div style="display:flex;align-items:center;gap:.7rem"><span class="score" id="revScore">5.0</span><div><div class="stars">★★★★★</div><div class="meta"><a href="https://www.google.com/maps/search/?api=1&query=Despacho+Contable+Fiscal+SL+Pachuca" target="_blank" rel="noopener" id="revLink">154 reseñas verificadas en Google</a></div></div></div>
+          <div style="display:flex;align-items:center;gap:.7rem"><span class="score" id="revScore">5.0</span><div><div class="stars">★★★★★</div><div class="meta"><a href="https://www.google.com/maps/search/?api=1&query=Despacho+Contable+Fiscal+SL+Pachuca" target="_blank" rel="noopener" id="revLink">208 reseñas verificadas en Google</a></div></div></div>
         </div>
       </div>
       <div class="tcards" id="tcards">
@@ -557,14 +557,14 @@
         </div>
         <div class="tcard">
           <div class="quote">&rdquo;</div>
-          <div class="top"><div class="av"><img src="https://lh3.googleusercontent.com/a/ACg8ocJ2rRWzG_8Qh9sRDHYzM7q95i0UrbwERXQ2x2S7nG_OFzx0pw=s128-c0x00000000-cc-rp-mo" alt="Samuel Pérez" loading="lazy"/></div><div class="who"><b>Samuel Pérez</b><span class="stars">★★★★★</span> <span class="when">Hace 5 meses</span></div></div>
-          <p class="txt">"Excelente servicio y atención. Me ayudaron a regularizar mi situación fiscal desde cero. Siempre me explicaron con claridad qué se iba a hacer y por qué, lo cual me dio mucha tranquilidad. El seguimiento fue constante y profesional."</p>
+          <div class="top"><div class="av"><img src="https://lh3.googleusercontent.com/a-/ALV-UjUhy984h_cH4z7Ds6dEpu-McMMSQY5SuJFNwAZrYEnJFpR7Av66=s128-c0x00000000-cc-rp-mo" alt="Camila Martinez Cruz" loading="lazy"/></div><div class="who"><b>Camila Martinez Cruz</b><span class="stars">★★★★★</span> <span class="when">Diciembre 2026</span></div></div>
+          <p class="txt">"Es un despacho muy recomendable, trabajan de manera profesional, son atentos y responsables. Te brindan buena atención, resuelven tus dudas y te dan confianza durante todo el proceso. La verdad, he tenido una buena experiencia con ellos."</p>
           <div class="gbadge"><i class="fab fa-google"></i> Publicada en Google</div>
         </div>
         <div class="tcard">
           <div class="quote">&rdquo;</div>
-          <div class="top"><div class="av"><img src="https://lh3.googleusercontent.com/a/ACg8ocJW8m9y7cvnBU_s86VS3x-ZGB7KbXhlxMlTn0w6QMG0LtqoXw=s128-c0x00000000-cc-rp-mo" alt="Israel Pérez" loading="lazy"/></div><div class="who"><b>Israel Pérez</b><span class="stars">★★★★★</span> <span class="when">Hace 5 meses</span></div></div>
-          <p class="txt">"Excelente servicio y seguimiento. Desde el inicio sentí confianza y profesionalismo. Me ayudaron a ordenar mi situación fiscal y ahora tengo mayor tranquilidad. Sin duda los recomiendo a quien busque asesoría contable seria."</p>
+          <div class="top"><div class="av"><img src="https://lh3.googleusercontent.com/a-/ALV-UjVa0Om_afEBzoTPeRYkITpeaBjoZS9hzgMixSo58L_vJOvEl9Ky=s128-c0x00000000-cc-rp-mo" alt="Andrea Cruz Arroyo" loading="lazy"/></div><div class="who"><b>Andrea Cruz Arroyo</b><span class="stars">★★★★★</span> <span class="when">Septiembre 2026</span></div></div>
+          <p class="txt">"Excelente servicio. Muy profesionales y atentos en todo momento, explican las cosas de manera clara y siempre están disponibles para resolver cualquier duda. Sin duda, un despacho muy confiable y recomendable."</p>
           <div class="gbadge"><i class="fab fa-google"></i> Publicada en Google</div>
         </div>
       </div>
@@ -649,7 +649,7 @@
         <div class="footer-section">
           <h4>Contacto</h4>
           <p><i class="fas fa-phone"></i> 771 624 2330</p>
-          <p><i class="fas fa-envelope"></i> contabilidadfiscal@hotmail.com</p>
+          <p><i class="fas fa-envelope"></i> despachocontable67sl@gmail.com</p>
           <p><i class="fas fa-map-marker-alt"></i> Torre Prisma, Zona Plateada, Pachuca</p>
         </div>
       </div>
@@ -713,7 +713,7 @@
       function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;}
       fetch('/api/reviews').then(function(r){return r.json();}).then(function(d){
         if(!d||!d.success||!d.reviews||!d.reviews.length) return;
-        var revs=d.reviews.filter(function(r){return (r.rating||0)>=4 && r.text;}).slice(0,6);
+        var revs=d.reviews.filter(function(r){return (r.rating||0)>=4 && r.text && ['Samuel Pérez','Israel Pérez'].indexOf(r.author_name)<0;}).slice(0,6);
         if(!revs.length) return;
         if(d.placeInfo){
           if(d.placeInfo.rating){var sc=document.getElementById('revScore'); if(sc) sc.textContent=Number(d.placeInfo.rating).toFixed(1);}

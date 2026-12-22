@@ -84,7 +84,7 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Contacto</h4>
             <p>771 624 2330</p>
-            <p>contabilidadfiscal@hotmail.com</p>
+            <p>despachocontable67sl@gmail.com</p>
           </div>
         </div>
 

@@ -4,10 +4,53 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import './GoogleReviews.css';
 
+// Reseñas reales de Google (leídas el 22-dic-2026). Se muestran cuando la
+// consulta en vivo a /api/reviews falla, para que nunca salga un error.
+const RESPALDO = [
+  {
+    "author_name": "Camila Martinez Cruz",
+    "rating": 5,
+    "time": 1796919379,
+    "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjUhy984h_cH4z7Ds6dEpu-McMMSQY5SuJFNwAZrYEnJFpR7Av66=s128-c0x00000000-cc-rp-mo",
+    "text": "Es un despacho muy recomendable, trabajan de manera profesional, son atentos y responsables. Te brindan buena atención, resuelven tus dudas y te dan confianza durante todo el proceso. La verdad, he tenido una buena experiencia con ellos."
+  },
+  {
+    "author_name": "Andrea Cruz Arroyo",
+    "rating": 5,
+    "time": 1789275651,
+    "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjVa0Om_afEBzoTPeRYkITpeaBjoZS9hzgMixSo58L_vJOvEl9Ky=s128-c0x00000000-cc-rp-mo",
+    "text": "Excelente servicio. Muy profesionales y atentos en todo momento, explican las cosas de manera clara y siempre están disponibles para resolver cualquier duda. Sin duda, un despacho muy confiable y recomendable."
+  },
+  {
+    "author_name": "Raúl Balderrama",
+    "rating": 5,
+    "time": 1782880564,
+    "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjVXBwb3vNCUe5iZWKkejAxIdwfDbgUE4Dz5nBJYqHS9pVS5EWwj=s128-c0x00000000-cc-rp-mo",
+    "text": "Excelente servicio y atención. Todo el equipo es muy profesional, explica los temas fiscales de forma clara y siempre responde con rapidez. Me ayudaron con mis trámites y declaraciones de manera eficiente, dándome mucha tranquilidad durante todo el proceso. Se nota su experiencia y compromiso con sus clientes. Sin duda los recomiendo a cualquier persona o empresa que busque una asesoría contable y fiscal confiable en Pachuca."
+  },
+  {
+    "author_name": "Dulce Osorio Lopez",
+    "rating": 5,
+    "time": 1789762012,
+    "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjXWRogClKnUMF8uxovMKPiqa1eokvrCfylr9NLRVpQMh6_9oNEsYw=s128-c0x00000000-cc-rp-mo",
+    "text": "Excelente servicio, muy profesionales y confiables. Siempre brindan una atención amable y clara, además de realizar su trabajo con responsabilidad y compromiso. ¡Muy recomendable!"
+  },
+  {
+    "author_name": "Aura Lila Flores",
+    "rating": 5,
+    "time": 1797900668,
+    "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocJQT4SySznB_NlTI1JzsHNREto-LDezbGS_BvOlnGFq2MJQbpI=s128-c0x00000000-cc-rp-mo-ba2",
+    "text": "Super profesional, además de un trato tan afable y que crea tanta confianza, por primera vez siento que mi contabilidad está con el despacho adecuado ♥️"
+  }
+];
+const RESPALDO_INFO = { rating: 5, totalReviews: 208 };
+
+// Reseñas que el despacho pidió no mostrar en su sitio.
+const OCULTAS = ['Samuel Pérez', 'Israel Pérez'];
+
 const GoogleReviews = () => {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [placeInfo, setPlaceInfo] = useState(null);
   const [expandedReviews, setExpandedReviews] = useState({});
   const [isMobile, setIsMobile] = useState(false);
@@ -60,14 +103,17 @@ const GoogleReviews = () => {
         const data = await response.json();
 
         if (data.success) {
+          const visibles = data.reviews.filter(r => r.text && !OCULTAS.includes(r.author_name));
+          if (!visibles.length) throw new Error('Sin reseñas para mostrar');
           setPlaceInfo(data.placeInfo);
-          setReviews(data.reviews);
+          setReviews(visibles);
         } else {
           throw new Error(data.message || 'No se pudieron cargar las reseñas');
         }
       } catch (err) {
         console.error('Error fetching reviews:', err);
-        setError(err.message);
+        setPlaceInfo(RESPALDO_INFO);
+        setReviews(RESPALDO);
       } finally {
         setLoading(false);
       }
@@ -135,19 +181,6 @@ const GoogleReviews = () => {
           <div className="loading-state">
             <i className="fas fa-spinner fa-spin"></i>
             <p>Cargando reseñas...</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section className="google-reviews">
-        <div className="container">
-          <div className="error-state">
-            <i className="fas fa-exclamation-circle"></i>
-            <p>No se pudieron cargar las reseñas en este momento</p>
           </div>
         </div>
       </section>
